@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import { useState } from "react";
 
+import { BuyButton } from "@/components/buy-button";
 import { SiteHeader } from "@/components/site-header";
 import { formatEventDate, formatEventTime, getEventById } from "@/lib/events";
 
@@ -117,25 +118,36 @@ function EventDetail() {
                 </div>
               </div>
 
-              <div className="mt-6 flex items-center justify-between gap-4 rounded-2xl bg-secondary p-5">
-                <div className="flex items-center gap-3">
-                  <span className="grid size-11 place-items-center rounded-full bg-card">
-                    <Ticket className="size-5" aria-hidden="true" />
-                  </span>
-                  <div>
-                    <p className="text-xs font-semibold text-muted-foreground">Admission</p>
-                    <p className="mt-0.5 font-display text-xl font-extrabold">
-                      {event.price === 0 ? "Free entry" : `$${event.price} per person`}
-                    </p>
+              <div className="mt-6 rounded-3xl border border-border bg-card p-5 shadow-elegant sm:p-6">
+                <div className="flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="grid size-11 place-items-center rounded-full bg-secondary">
+                      <Ticket className="size-5" aria-hidden="true" />
+                    </span>
+                    <div>
+                      <p className="text-xs font-semibold text-muted-foreground">Admission</p>
+                      <p className="mt-0.5 font-display text-xl font-extrabold">
+                        {event.price === 0 ? "Free entry" : `$${event.price} per person`}
+                      </p>
+                    </div>
                   </div>
+                  <span className="text-xs font-bold text-muted-foreground">{event.duration}</span>
                 </div>
-                <span className="text-xs font-bold text-muted-foreground">{event.duration}</span>
+                <div className="mt-5 border-t border-dashed border-border pt-5">
+                  <BuyButton />
+                  <p
+                    id="purchase-status"
+                    className="mt-3 text-center text-xs font-semibold text-muted-foreground"
+                  >
+                    Ticket purchasing is not available yet.
+                  </p>
+                </div>
               </div>
 
               <button
                 type="button"
                 onClick={copyEventLink}
-                className="mt-6 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-6 py-3 text-sm font-extrabold text-background transition-transform hover:-translate-y-0.5"
+                className="mt-4 inline-flex min-h-12 w-full items-center justify-center gap-2 rounded-full border border-border bg-background px-6 py-3 text-sm font-extrabold text-foreground transition-colors hover:bg-secondary"
               >
                 {shareState === "copied" ? (
                   <Check className="size-4" aria-hidden="true" />

@@ -249,7 +249,7 @@ function Index() {
             </p>
           </div>
 
-          <div className="mt-12 rounded-3xl border border-border bg-card p-4 shadow-xs sm:p-5">
+          <div className="mt-12 rounded-3xl border border-border bg-card p-4 shadow-elegant sm:p-5">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <button
                 type="button"
@@ -317,7 +317,7 @@ function Index() {
           </div>
 
           {filteredEvents.length > 0 ? (
-            <div className="border-b border-border">
+            <div className="grid gap-4">
               {filteredEvents.map((event, index) => (
                 <EventCard key={event.id} event={event} origin={origin} index={index} />
               ))}

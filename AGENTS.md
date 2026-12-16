@@ -35,3 +35,4 @@ use the editor.
 - Keep event search, category, and sort state in the index route's validated URL search parameters, so filtered lineups are shareable and survive navigation.
 - Calculate distance in kilometers with the shared haversine helpers in `src/lib/events.ts`; browser geolocation stays behind user actions in `use-event-location.ts` to preserve SSR compatibility.
 - Treat event names, schedules, venues, and prices as illustrative sample content unless a real event-data source is connected.
+- Keep the event purchase control in `src/components/buy-button.tsx` as a native disabled button with no payment handlers until activation is requested, so visual ticket UI cannot initiate a purchase.

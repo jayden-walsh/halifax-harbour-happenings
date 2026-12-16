@@ -22,7 +22,7 @@ export function EventCard({ event, origin, index }: EventCardProps) {
 
   return (
     <article
-      className="event-row group border-t border-border py-5 first:border-t-0 sm:py-6"
+      className="event-row group rounded-3xl border border-border bg-card p-5 shadow-xs transition-colors duration-300 hover:border-foreground/30 sm:p-6"
       style={{ "--row-index": index } as React.CSSProperties}
       data-testid={`event-card-${event.id}`}
     >
@@ -31,7 +31,7 @@ export function EventCard({ event, origin, index }: EventCardProps) {
         params={{ eventId: event.id }}
         className="grid grid-cols-[5rem_minmax(0,1fr)] gap-x-4 gap-y-5 rounded-xl outline-offset-8 sm:grid-cols-[7rem_12rem_minmax(0,1fr)_auto] sm:items-center sm:gap-6 lg:grid-cols-[8rem_15rem_minmax(0,1fr)_auto]"
       >
-        <div className="flex flex-col items-start pt-1 sm:items-center sm:pt-0">
+        <div className="flex flex-col items-center self-start rounded-2xl bg-secondary px-3 py-4 sm:self-center">
           <span className="text-[0.65rem] font-extrabold uppercase tracking-[0.18em] text-muted-foreground">
             {date.weekday}
           </span>
@@ -74,7 +74,10 @@ export function EventCard({ event, origin, index }: EventCardProps) {
 
         <div className="col-span-2 col-start-1 row-start-3 flex items-end justify-between gap-4 sm:col-span-1 sm:col-start-4 sm:row-start-1 sm:min-w-28 sm:flex-col sm:items-end sm:justify-center">
           <div className="sm:text-right">
-            <p className="font-display text-lg font-extrabold" data-testid="event-distance">
+            <p
+              className="inline-flex rounded-full bg-secondary px-3 py-1 font-display text-sm font-extrabold"
+              data-testid="event-distance"
+            >
               {formatDistance(distance)}
             </p>
             <p className="mt-1 text-xs font-semibold text-muted-foreground">
