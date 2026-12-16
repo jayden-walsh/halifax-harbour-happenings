@@ -28,3 +28,10 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Event discovery architecture
+
+- Keep the curated event catalog in `src/lib/events.ts` as the single source for list and detail views, so dates, venues, and coordinates cannot drift apart.
+- Keep event search, category, and sort state in the index route's validated URL search parameters, so filtered lineups are shareable and survive navigation.
+- Calculate distance in kilometers with the shared haversine helpers in `src/lib/events.ts`; browser geolocation stays behind user actions in `use-event-location.ts` to preserve SSR compatibility.
+- Treat event names, schedules, venues, and prices as illustrative sample content unless a real event-data source is connected.
